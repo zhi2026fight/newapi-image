@@ -1,0 +1,51 @@
+description:
+  human:
+    en_US: Generate an image from a text description via New-API relay (wanx text2image model).
+    zh_Hans: 根据文字描述生成图片（经 New-API 网关调用万相文生图模型）。
+  llm: This tool generates an image from a text prompt. Use it when the user asks to draw, generate, or create a picture/image.
+extra:
+  python:
+    source: tools/text2image.py
+identity:
+  author: school
+  icon: icon.svg
+  label:
+    en_US: Text to Image
+    zh_Hans: 文生图
+  name: text2image
+parameters:
+- form: llm
+  human_description:
+    en_US: Detailed text description of the desired image.
+    zh_Hans: 详细描述想要生成的画面内容。
+  label:
+    en_US: Prompt
+    zh_Hans: 提示词
+  llm_description: A detailed text description of the image to generate. The more specific, the better.
+  name: prompt
+  required: true
+  type: string
+- form: form
+  default: 1024x1024
+  human_description:
+    en_US: Image size, default 1024x1024.
+    zh_Hans: 图片尺寸，默认 1024x1024。
+  label:
+    en_US: Size
+    zh_Hans: 尺寸
+  name: size
+  options:
+  - label:
+      en_US: 1024x1024 (Square)
+      zh_Hans: 1024x1024（方图）
+    value: 1024x1024
+  - label:
+      en_US: 720x1280 (Portrait)
+      zh_Hans: 720x1280（竖图）
+    value: 720x1280
+  - label:
+      en_US: 1280x720 (Landscape)
+      zh_Hans: 1280x720（横图）
+    value: 1280x720
+  required: false
+  type: select

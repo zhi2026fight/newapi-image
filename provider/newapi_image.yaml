@@ -1,0 +1,56 @@
+credentials_for_provider:
+  daily_limit:
+    default: '3'
+    help:
+      en_US: Max image generations per user per day (applies to both text2image and image2image).
+      zh_Hans: 每个用户每天最多生成的图片张数（文生图和图生图共用）。
+    label:
+      en_US: Daily Limit Per User
+      zh_Hans: 每人每日生图上限
+    placeholder:
+      en_US: '3'
+      zh_Hans: '3'
+    required: false
+    type: text-input
+  exempt_user_ids:
+    help:
+      en_US: Comma-separated Dify user IDs exempt from the limit (e.g. teachers).
+      zh_Hans: 不受限制的用户 ID 列表（逗号分隔，例如教师账号）。
+    label:
+      en_US: Exempt User IDs
+      zh_Hans: 白名单用户 ID
+    placeholder:
+      en_US: id1,id2
+      zh_Hans: 用户ID1,用户ID2
+    required: false
+    type: text-input
+  base_url:
+    default: http://host.docker.internal:3001/v1
+    help:
+      en_US: OpenAI-compatible endpoint, e.g. http://host.docker.internal:3001/v1
+      zh_Hans: OpenAI 兼容接口地址
+    label:
+      en_US: Base URL
+      zh_Hans: Base URL
+    placeholder:
+      en_US: http://host.docker.internal:3001/v1
+      zh_Hans: http://host.docker.internal:3001/v1
+    required: true
+    type: text-input
+extra:
+  python:
+    source: provider/newapi_image.py
+identity:
+  author: school
+  description:
+    en_US: Generate images via New-API relay (wanx text2image)
+    zh_Hans: 通过 New-API 网关调用万相文生图模型
+  icon: icon.svg
+  label:
+    en_US: NewAPI Image
+    zh_Hans: NewAPI 生图
+  name: newapi_image
+  tags: [image]
+tools:
+- tools/text2image.yaml
+- tools/image2image.yaml

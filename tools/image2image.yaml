@@ -1,0 +1,61 @@
+description:
+  human:
+    en_US: Generate a new image based on an uploaded reference image plus a text prompt, via New-API relay (qwen-image-3.0 image editing).
+    zh_Hans: 以上传的图片为参考，根据文字描述生成新图（经 New-API 网关调用 qwen-image-3.0 图像编辑）。
+  llm: This tool generates an image based on a user-uploaded reference image and a text prompt. Use it when the user uploads a picture and asks to generate, transform, recreate, animate or restyle it.
+extra:
+  python:
+    source: tools/image2image.py
+identity:
+  author: school
+  icon: icon.svg
+  label:
+    en_US: Image to Image (Reference)
+    zh_Hans: 图生图（投喂图片）
+  name: image2image
+parameters:
+- form: form
+  human_description:
+    en_US: The reference image uploaded by the user.
+    zh_Hans: 用户上传的参考图片（点输入框旁的回形针图标上传）。
+  label:
+    en_US: Reference Image
+    zh_Hans: 参考图片
+  name: image
+  required: true
+  type: file
+- form: llm
+  human_description:
+    en_US: Describe what to generate based on the reference image, e.g. 让文物活化，生成拟人化的卡通形象，保留器型但换成彩绘风格.
+    zh_Hans: 描述希望基于参考图生成什么效果，例如：让这件文物活化，生成它的拟人形象；保留器物造型，换成博物馆海报风格。
+  label:
+    en_US: Prompt
+    zh_Hans: 提示词
+  llm_description: A text instruction describing how to transform or recreate the uploaded reference image.
+  name: prompt
+  required: true
+  type: string
+- default: 1024x1024
+  form: form
+  human_description:
+    en_US: Output image size, default 1024x1024.
+    zh_Hans: 输出图片尺寸，默认 1024x1024。
+  label:
+    en_US: Size
+    zh_Hans: 尺寸
+  name: size
+  options:
+  - label:
+      en_US: 1024x1024 (Square)
+      zh_Hans: 1024x1024（方图）
+    value: 1024x1024
+  - label:
+      en_US: 720x1280 (Portrait)
+      zh_Hans: 720x1280（竖图）
+    value: 720x1280
+  - label:
+      en_US: 1280x720 (Landscape)
+      zh_Hans: 1280x720（横图）
+    value: 1280x720
+  required: false
+  type: select
